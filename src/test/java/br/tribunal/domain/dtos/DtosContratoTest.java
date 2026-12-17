@@ -125,18 +125,19 @@ class DtosContratoTest {
         }
 
         @Test
-        @DisplayName("Deve rejeitar ação nula ou campos obrigatórios vazios quando ação não é MANTER")
-        void deveRejeitarCamposNulosOuEmBranco() {
+        @DisplayName("Deve permitir campos nulos em SUBSTITUIR para delegar o bloqueio ao GatekeeperMemoria")
+        void devePermitirCamposNulosParaDelegarAoGatekeeper() {
+            var propostaIncompleta = new PropostaMemoria(AcaoMemoria.SUBSTITUIR, null, true, null, null, null);
+
+            assertEquals(AcaoMemoria.SUBSTITUIR, propostaIncompleta.acaoMemoria());
+            assertNull(propostaIncompleta.referencia());
+        }
+
+        @Test
+        @DisplayName("Deve rejeitar apenas quando ação de memória for nula")
+        void deveRejeitarAcaoMemoriaNula() {
             assertThrows(IllegalArgumentException.class, () ->
                     new PropostaMemoria(null, "ref", true, "cat", "tit", "cont"));
-            assertThrows(IllegalArgumentException.class, () ->
-                    new PropostaMemoria(AcaoMemoria.SUBSTITUIR, "   ", true, "cat", "tit", "cont"));
-            assertThrows(IllegalArgumentException.class, () ->
-                    new PropostaMemoria(AcaoMemoria.SUBSTITUIR, "ref", true, "", "tit", "cont"));
-            assertThrows(IllegalArgumentException.class, () ->
-                    new PropostaMemoria(AcaoMemoria.SUBSTITUIR, "ref", true, "cat", null, "cont"));
-            assertThrows(IllegalArgumentException.class, () ->
-                    new PropostaMemoria(AcaoMemoria.REGISTRAR_NOVO, "ref", false, "cat", "tit", "   "));
         }
     }
 
