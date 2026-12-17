@@ -10,4 +10,8 @@ public record PropostaMemoria(AcaoMemoria acaoMemoria, String referencia, boolea
             throw new IllegalArgumentException("Ação Memória não pode ser nula");
         }
     }
+
+    public boolean isAcao(AcaoMemoria acao) {
+        return this.acaoMemoria == acao;
+    }
 }

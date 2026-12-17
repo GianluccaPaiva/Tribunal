@@ -28,11 +28,13 @@ always_on: true
 8. **Compatibilidade Windows PowerShell (Lição `trabalhografo/troubleshooting/validacao-git-powershell-51`):**
    - Garantir leitura/escrita UTF-8 explícita (`StandardCharsets.UTF_8`) no CLI (suportando tanto `--input <arquivo>` quanto `stdin`) para evitar corrupção de acentos ou CRLF ao invocar o JAR pelo PowerShell no Windows.
 
-## 2. Convenções de Pacotes e Nomenclatura
-- Pacote oficial do projeto: `br.tribunal` (substituindo o boilerplate `org.example`):
-  - `br.tribunal.domain`: enums fundamentais (`Veredito`, `AcaoMemoria`), motor determinístico (`CartorioTribunal`), Gatekeeper de memória e exceções semânticas.
-  - `br.tribunal.domain.dtos`: `record`s imutáveis de entrada e saída (`NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`).
-  - `br.tribunal.cli`: entrypoint Picocli + Jackson (`stdin`/`--input`, JSON UTF-8 em `stdout`, erros em `stderr`).
+## 2. Convenções de Pacotes e Arquitetura em Camadas
+- Pacote oficial do projeto: `br.tribunal` (substituindo o boilerplate `org.example`), organizado por responsabilidade única (SRP):
+  - `br.tribunal.domain`: tipos fundamentais do domínio (`Veredito`, `AcaoMemoria`) e exceções semânticas.
+  - `br.tribunal.domain.dtos`: `record`s imutáveis de entrada, saída e resultado intermediário (`NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`). Usar *Static Factory Methods* (ex.: `DecisaoMemoria.autorizar` / `bloquear`) e comparações tipadas por `enum` (`isAcao(AcaoMemoria)`) em vez de `String`.
+  - `br.tribunal.service`: Domain Services puros sem I/O (`GateKeeperMemoria`, `CartorioTribunal`), combinados via injeção de dependência por construtor (DIP) para testabilidade máxima. Regras degradáveis de negócio (como bloqueio de memória) vivem nos services, evitando derrubar o veredito no parsing do DTO.
+  - `br.tribunal.cli`: adaptador de borda Picocli + Jackson (`stdin`/`--input`, JSON UTF-8 em `stdout`, logs SLF4J em `stderr`).
+- A cada fase, validar criticamente aderência a boas práticas arquiteturais (SRP, DIP, imutabilidade, KISS/YAGNI e fronteiras claras entre domínio e I/O).
 - Nomes de arquivos em `.agent/` sempre em `kebab-case`.
 
 ## 3. Regra de Interação (Aprendizagem Guiada)
