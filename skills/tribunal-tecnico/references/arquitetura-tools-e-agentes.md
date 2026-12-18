@@ -75,4 +75,4 @@ Antes de copiar `skills/tribunal-tecnico/` para `~/.gemini/config/skills/tribuna
 1. [x] Rodar **1 julgamento real em Modo 1 req** (`--perfil PADRAO`) testando a leitura do RAG, Context7 e execução real do `target/tribunal-cli.jar`.
 2. [x] Rodar **1 julgamento real em Modo 2 req** (`--perfil RIGOROSO`) validando gravação/leitura de `.agent/tmp/dossie_atual.md` e isolamento do Juiz (`invoke_subagent`).
 3. [x] Validar **1 cenário de bloqueio do Gatekeeper** (ex.: `SUBSTITUIR` de registro `vivenciado`), além de Veto RAG vs. Context7, `ADIAR_POC`, `--perfil MVP` e erro de JSON inválido confirmando `stdout` vazio e zero escrita no RAG sem confirmação humana.
-4. [ ] Após aprovação humana, promover a pasta inteira (`SKILL.md` + `references/`) para `~/.gemini/config/skills/tribunal-tecnico/`.
+4. [x] Promovida para `C:\Users\gianl\.gemini\config\skills\tribunal-tecnico/` e validada fora do workspace (`CWD=%TEMP%`, `EXIT_CODE=0`, JSON limpo).

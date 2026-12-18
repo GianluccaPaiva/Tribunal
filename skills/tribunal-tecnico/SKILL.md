@@ -148,3 +148,5 @@ Apresente sempre nesta estrutura enxuta:
 7. **Próxima Ação de Memória:**
    - Se `MANTER` ou `memoriaBloqueada == true`: encerrar sem gravar no RAG.
    - Se `REGISTRAR_NOVO` ou `SUBSTITUIR` autorizada: mostrar a síntese em 4 blocos e **pedir confirmação explícita do usuário** antes de invocar `atualizar_status_aprendizado` / `salvar_aprendizado`.
+8. **`# Resumo` (Fechamento Obrigatório no Final):**
+   - Sempre encerre o julgamento com a seção `# Resumo` (2 a 4 linhas diretas) consolidando: **veredito soberano + score**, o **fator decisivo** (principal risco/trava ou ganho determinante) e a **próxima ação objetiva** para o usuário (ex.: seguir para implementação, aplicar condições antes de codar, fazer PoC curta ou descartar a abordagem).
