@@ -35,7 +35,7 @@
 |:---|:---|:---|:---|
 | Inicialização da Governança `.agent/` + Stack (`ADR-001`) | `Concluído` | Nível 2 | [`ADR-001`](decisions/ADR-001-arquitetura-tribunal-tecnico.md) |
 | CLI Determinístico `CartorioTribunal` (Fases 1–3 + `ADR-002` concluídas — 47/47 verdes + `--perfil` + Uber-JAR + `@audit-fast`) | `Concluído` | Nível 3 | [`cartorio-tribunal-cli.md`](features/cartorio-tribunal-cli.md) |
-| Skill do Tribunal Técnico para Antigravity (Modo 1 req e Modo 2 req) | `Planejado` | Nível 3 | *A criar após contrato CLI estabilizado* |
+| Skill do Tribunal Técnico para Antigravity (produto em `skills/tribunal-tecnico/` para teste local antes de globalizar) | `Em Andamento` | Nível 3 | [`SKILL.md`](../skills/tribunal-tecnico/SKILL.md) / [`arquitetura-tools-e-agentes.md`](../skills/tribunal-tecnico/references/arquitetura-tools-e-agentes.md) |
 
 ---
 
