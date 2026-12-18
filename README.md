@@ -6,6 +6,41 @@ Projetado para ambientes com restrição rígida de cota de requisições (**1 r
 
 ---
 
+## 🎯 O que é o Projeto e Para que Serve
+
+Desenvolvi este projeto para resolver um problema recorrente no desenvolvimento assistido por IA: **modelos de linguagem tendem a concordar rápido demais com a primeira ideia apresentada**, podem errar cálculos ou pesos ao pontuar alternativas e raramente confrontam uma proposta nova com erros já vivenciados em projetos anteriores.
+
+O **Tribunal Técnico** é uma **skill de governança pré-código para o Antigravity**, apoiada por um **Cartório Determinístico em Java 25 Puro**. Antes de escrever código ou assumir uma decisão cara de reverter, a skill submete a proposta a um julgamento estruturado:
+
+1. **Pesquisa simétrica antes do debate:** consulta primeiro a memória técnica pessoal (`rag-technical-memory`) e depois a documentação oficial atualizada (`context7`), garantindo que Defesa e Acusação trabalhem sobre as mesmas evidências.
+2. **Contraditório real (Red Team primeiro):** um **Acusador Red Team** ataca a proposta buscando falhas estruturais e *kill-shots* antes que o **Defensor** apresente seus argumentos — quebrando o viés de confirmação.
+3. **Veredito 100% determinístico em Java:** o **Juiz** atribui apenas notas e flags objetivas em JSON; quem calcula o `Score` com `BigDecimal`, aplica vetos e valida a governança de memória é o CLI `tribunal-cli.jar` — eliminando alucinações matemáticas e bloqueando sobrescritas indevidas de aprendizados reais.
+
+### 📌 Em quais casos usar?
+
+- **Antes de iniciar um projeto (*Greenfield*):** validar stack, arquitetura, divisão de camadas e escolha de banco de dados ou mensageria.
+- **Decisões de alto impacto ou difícil reversão:** modelagem de schema de banco, refatorações grandes, autenticação/autorização, segurança e infraestrutura.
+- **Escolha entre abordagens ou bibliotecas:** comparar trade-offs reais (*ex.: solução enxuta vs. framework robusto, lib A vs. lib B*) com base em documentação atualizada e histórico próprio.
+- **Validação de features médias e PoCs:** confirmar se a solução é proporcional ao escopo (evitando *overengineering*) usando os perfis `PADRAO` ou `MVP`.
+- **Prevenção de regressões históricas:** detectar automaticamente se a ideia proposta conflita com uma **Anti-Decisão** ou trava de ambiente já registrada no seu RAG.
+
+> **Quando NÃO usar (Bypass automático):** bugfixes triviais, ajustes cosméticos de UI/CSS, dúvidas rápidas de sintaxe ou renomeações simples. Nesses casos, a skill identifica o baixo risco e não consome requisições extras.
+
+### 🌍 Em quais contextos se aplica?
+
+- **Projetos pessoais, acadêmicos ou profissionais no Antigravity**, tanto *Greenfield* quanto *Brownfield*, independentemente da stack alvo (Java, TypeScript, Python, Godot, bancos de dados, infra, etc.).
+- **Rotinas com cota restrita de requisições de IA**, onde é essencial obter rigor técnico em **1 ou 2 requisições** sem disparar múltiplos agentes desnecessariamente.
+- **Fluxos que combinam memória de longo prazo (`rag-technical-memory`) + documentação viva (`context7`)**, exigindo confirmação humana explícita antes de persistir ou substituir qualquer aprendizado.
+- **Referência prática de engenharia em Java 25 Puro**, demonstrando arquitetura limpa sem frameworks pesados (*Rich Domain*, `record`, `BigDecimal`, padrão *Strategy* em perfis, exceções semânticas, inversão de dependência e testes determinísticos).
+
+### 💡 Exemplos de uso no dia a dia
+
+- *"Antes de codar, passe pelo tribunal técnico a ideia de migrar o cache local para Redis nesse serviço."*
+- *"Julgue no tribunal técnico se vale criar um microserviço separado ou manter um módulo no monólito."*
+- *"Use o tribunal técnico para avaliar esse novo schema de banco antes de gerar a migration."*
+
+---
+
 ## 🏛️ Arquitetura
 
 ```mermaid
