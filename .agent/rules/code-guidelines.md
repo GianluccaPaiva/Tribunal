@@ -30,10 +30,11 @@ always_on: true
 
 ## 2. Convenções de Pacotes e Arquitetura em Camadas
 - Pacote oficial do projeto: `br.tribunal` (substituindo o boilerplate `org.example`), organizado por responsabilidade única (SRP):
-  - `br.tribunal.domain`: tipos fundamentais do domínio (`Veredito`, `AcaoMemoria`) e exceções semânticas.
-  - `br.tribunal.domain.dtos`: `record`s imutáveis de entrada, saída e resultado intermediário (`NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`). Usar *Static Factory Methods* (ex.: `DecisaoMemoria.autorizar` / `bloquear`) e comparações tipadas por `enum` (`isAcao(AcaoMemoria)`) em vez de `String`.
-  - `br.tribunal.service`: Domain Services puros sem I/O (`GateKeeperMemoria`, `CartorioTribunal`), combinados via injeção de dependência por construtor (DIP) para testabilidade máxima. Regras degradáveis de negócio (como bloqueio de memória) vivem nos services, evitando derrubar o veredito no parsing do DTO.
-  - `br.tribunal.cli`: adaptador de borda Picocli + Jackson (`stdin`/`--input`, JSON UTF-8 em `stdout`, logs SLF4J em `stderr`).
+  - `br.tribunal.domain`: tipos fundamentais do domínio (`Veredito`, `AcaoMemoria`, `PerfilTribunal` — Strategy de perfis `PADRAO`, `RIGOROSO`, `MVP`).
+  - `br.tribunal.domain.exception`: hierarquia de exceções semânticas (`TribunalException`, `NotaForaDeFaixaException`, `ContratoInvalidoException`, `PayloadInvalidoException`).
+  - `br.tribunal.domain.dtos`: `record`s imutáveis de entrada, saída e política (`NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`, `ResultadoVeredito`, `PoliticaJulgamento`). Usar *Static Factory Methods* (ex.: `DecisaoMemoria.autorizar` / `bloquear`, `ResultadoVeredito.semVeto` / `comVeto`) e comparações tipadas por `enum` (`isAcao(AcaoMemoria)`) em vez de `String`.
+  - `br.tribunal.service`: Domain Services puros sem I/O (`GateKeeperMemoria`, `CartorioTribunal` com `padrao()` e `comPerfil(PerfilTribunal)`), combinados via injeção de dependência por construtor (DIP) para testabilidade máxima. Regras degradáveis de negócio (como bloqueio de memória) vivem nos services, evitando derrubar o veredito no parsing do DTO.
+  - `br.tribunal.cli`: adaptadores de borda (`JsonContratoAdapter` isolando Jackson + leitura UTF-8 com limite de 256 KB; `TribunalCli` com Picocli `--input`/`stdin`, `--pretty`, `--perfil`, JSON UTF-8 em `stdout`, logs SLF4J em `stderr`).
 - A cada fase, validar criticamente aderência a boas práticas arquiteturais (SRP, DIP, imutabilidade, KISS/YAGNI e fronteiras claras entre domínio e I/O).
 - Nomes de arquivos em `.agent/` sempre em `kebab-case`.
 

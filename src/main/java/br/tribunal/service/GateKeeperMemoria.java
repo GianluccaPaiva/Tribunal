@@ -3,6 +3,7 @@ package br.tribunal.service;
 import br.tribunal.domain.AcaoMemoria;
 import br.tribunal.domain.dtos.DecisaoMemoria;
 import br.tribunal.domain.dtos.PropostaMemoria;
+import br.tribunal.domain.exception.ContratoInvalidoException;
 
 public class GateKeeperMemoria {
     private static boolean estaVazio(String campo){
@@ -10,7 +11,7 @@ public class GateKeeperMemoria {
     }
     public DecisaoMemoria avaliar(PropostaMemoria proposta) {
         if (proposta == null) {
-            throw new IllegalArgumentException("Proposta não pode ser nula");
+            throw new ContratoInvalidoException("Proposta não pode ser nula");
         }
         if (proposta.isAcao(AcaoMemoria.MANTER)) {
             return  DecisaoMemoria.autorizar(proposta.acaoMemoria());

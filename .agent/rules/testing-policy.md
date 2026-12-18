@@ -12,7 +12,7 @@ always_on: true
 |:---|:---|:---|
 | **Nível 1** | Documentação, templates, formatação cosmética | Sem testes automatizados. |
 | **Nível 2** | Domínio puro (`CartorioTribunal`, fórmula ponderada, tabela de corte, regra de veto RAG vs. Context7, Gatekeeper de memória) | **Testes unitários 100% determinísticos com JUnit 5 puro** (`@Nested`, `@DisplayName`, padrão AAA), zero I/O, zero mocks. |
-| **Nível 3** | Contrato CLI (`stdin`/`stdout`/`stderr`, códigos de saída, parsing/serialização JSON, limites de payload) | Testes de integração direcionados de entrada/saída em memória ou processo isolado, validando JSON exato e ausência de ruído no `stdout`. |
+| **Nível 3** | Contrato CLI (`stdin`/`stdout`/`stderr`, códigos de saída, parsing/serialização JSON, limites de payload `256 KB`, `--perfil`) | Testes de integração em memória via `TribunalCli.comStreams(in, out)` (sem mutar `System.in`/`System.out` globais) e `@TempDir`, validando JSON exato e `stdout` vazio em erros. |
 
 ## 2. Guardrail Aprendido do RAG (`RAG/troubleshooting/mockito-java25-attach-pipe-windows`)
 - **Priorizar JUnit 5 puro (sem Mockito):** Como o núcleo do `CartorioTribunal` é determinístico, evitar Mockito no domínio elimina o risco conhecido de travamento do ByteBuddy self-attach (`\\.\pipe\javatool-...`) no Maven Surefire em Java 25 no Windows Sandbox.

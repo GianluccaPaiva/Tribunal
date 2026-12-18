@@ -1,9 +1,11 @@
 package br.tribunal.domain.dtos;
 
+import br.tribunal.domain.exception.ContratoInvalidoException;
+
 public record JulgamentoInput(NotasCriterios notasCriterios, FlagsEvidencias flagsEvidencias, PropostaMemoria propostaMemoria) {
     private static void validarCampos(String nome, Object campo) {
         if (campo == null) {
-            throw new IllegalArgumentException(nome + " não pode ser nulo");
+            throw new ContratoInvalidoException(nome + " não pode ser nulo");
         }
     }
     // construtor compacto

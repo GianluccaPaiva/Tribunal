@@ -20,11 +20,12 @@ Implementar em Java 25 Puro o motor determinístico `CartorioTribunal` e sua int
 ## 3. Contratos e Estrutura Atual (`br.tribunal`)
 | Camada / Pacote | Arquivos | Status |
 |:---|:---|:---|
-| `br.tribunal.domain` | `Veredito` (`APROVADO_COM_CONDICOES`), `AcaoMemoria` | Concluído |
-| `br.tribunal.domain.dtos` | `NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`, `ResultadoVeredito` | Concluído |
-| `br.tribunal.service` | `GateKeeperMemoria`, `CartorioTribunal` (fórmula `BigDecimal`, tabela de corte, veto RAG vs. Context7; DIP por construtor) | Concluído |
-| `src/test/java/br/tribunal/` | `DtosContratoTest` + `GateKeeperMemoriaTest` + `CartorioTribunalTest` + `TribunalCliTest` (43 testes JUnit 5) | Concluído (43/43 verdes) |
-| `br.tribunal.cli` | `TribunalCli` (Picocli + Jackson: `--input`/`stdin`, `--pretty`, limite 256 KB, JSON UTF-8 em `stdout`, SLF4J em `stderr`, exit codes `0`/`1`) | Concluído (`target/tribunal-cli.jar`) |
+| `br.tribunal.domain` | `Veredito` (`APROVADO_COM_CONDICOES`), `AcaoMemoria`, `PerfilTribunal` (`PADRAO`, `RIGOROSO`, `MVP`) | Concluído |
+| `br.tribunal.domain.exception` | `TribunalException`, `NotaForaDeFaixaException`, `ContratoInvalidoException`, `PayloadInvalidoException` | Concluído |
+| `br.tribunal.domain.dtos` | `NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`, `ResultadoVeredito`, `PoliticaJulgamento` | Concluído |
+| `br.tribunal.service` | `GateKeeperMemoria`, `CartorioTribunal` (`padrao()`, `comPerfil(...)`, fórmula `BigDecimal`, tabela de corte, veto RAG vs. Context7; DIP por construtor) | Concluído |
+| `src/test/java/br/tribunal/` | `DtosContratoTest` + `GateKeeperMemoriaTest` + `CartorioTribunalTest` + `TribunalCliTest` (47 testes JUnit 5) | Concluído (47/47 verdes) |
+| `br.tribunal.cli` | `JsonContratoAdapter` (Jackson + limite 256 KB UTF-8) + `TribunalCli` (`--input`/`stdin`, `--pretty`, `--perfil`, JSON em `stdout`, SLF4J em `stderr`, exit codes `0`/`1`) | Concluído (`target/tribunal-cli.jar`) |
 
 ## 4. Regras Determinísticas (Fase 2)
 1. **Fórmula Ponderada (`BigDecimal`, escala 2, `RoundingMode.HALF_UP`):**

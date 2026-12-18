@@ -24,7 +24,7 @@
 |:---|:---|:---|
 | [`.agent/rules/`](rules/) | Políticas universais e diretrizes Java 25 | `feature-lifecycle-policy.md`, `infrastructure-change-policy.md`, `testing-policy.md`, `reporting-policy.md`, `security-policy.md`, `code-guidelines.md` |
 | [`.agent/features/`](features/) | Especificações de funcionalidades e contratos | `template-feature.md`, [`cartorio-tribunal-cli.md`](features/cartorio-tribunal-cli.md) |
-| [`.agent/decisions/`](decisions/) | ADRs imutáveis e Anti-Decisões | `template-decisao-adr.md`, [`ADR-001-arquitetura-tribunal-tecnico.md`](decisions/ADR-001-arquitetura-tribunal-tecnico.md) |
+| [`.agent/decisions/`](decisions/) | ADRs imutáveis e Anti-Decisões | `template-decisao-adr.md`, [`ADR-001`](decisions/ADR-001-arquitetura-tribunal-tecnico.md), [`ADR-002`](decisions/ADR-002-design-patterns-excecoes-semanticas-e-perfis.md) |
 | [`.agent/troubleshooting/`](troubleshooting/) | Erros operacionais, build e ambiente | `template-troubleshooting.md`, [`erros-build-maven-sandbox-jackson.md`](troubleshooting/erros-build-maven-sandbox-jackson.md) |
 | `.agent/tmp/` | Dossiê temporário sobrescrevível (Modo 2 req) | `dossie_atual.md` *(ignorado no `.gitignore`)* |
 
@@ -34,7 +34,7 @@
 | Feature | Status | Risco (RBT) | Spec |
 |:---|:---|:---|:---|
 | Inicialização da Governança `.agent/` + Stack (`ADR-001`) | `Concluído` | Nível 2 | [`ADR-001`](decisions/ADR-001-arquitetura-tribunal-tecnico.md) |
-| CLI Determinístico `CartorioTribunal` (Fases 1–3 concluídas — 43/43 verdes + Uber-JAR + `@audit-fast`) | `Concluído` | Nível 3 | [`cartorio-tribunal-cli.md`](features/cartorio-tribunal-cli.md) |
+| CLI Determinístico `CartorioTribunal` (Fases 1–3 + `ADR-002` concluídas — 47/47 verdes + `--perfil` + Uber-JAR + `@audit-fast`) | `Concluído` | Nível 3 | [`cartorio-tribunal-cli.md`](features/cartorio-tribunal-cli.md) |
 | Skill do Tribunal Técnico para Antigravity (Modo 1 req e Modo 2 req) | `Planejado` | Nível 3 | *A criar após contrato CLI estabilizado* |
 
 ---

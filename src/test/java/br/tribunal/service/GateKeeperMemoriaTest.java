@@ -3,6 +3,7 @@ package br.tribunal.service;
 import br.tribunal.domain.AcaoMemoria;
 import br.tribunal.domain.dtos.DecisaoMemoria;
 import br.tribunal.domain.dtos.PropostaMemoria;
+import br.tribunal.domain.exception.ContratoInvalidoException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -41,14 +42,14 @@ class GateKeeperMemoriaTest {
         @Test
         @DisplayName("Deve rejeitar bloqueio com motivo nulo ou em branco")
         void deveRejeitarBloqueioSemMotivo() {
-            assertThrows(IllegalArgumentException.class, () -> DecisaoMemoria.bloquear(null));
-            assertThrows(IllegalArgumentException.class, () -> DecisaoMemoria.bloquear("   "));
+            assertThrows(ContratoInvalidoException.class, () -> DecisaoMemoria.bloquear(null));
+            assertThrows(ContratoInvalidoException.class, () -> DecisaoMemoria.bloquear("   "));
         }
 
         @Test
         @DisplayName("Deve rejeitar ação autorizada nula")
         void deveRejeitarAcaoNula() {
-            assertThrows(IllegalArgumentException.class, () -> DecisaoMemoria.autorizar(null));
+            assertThrows(ContratoInvalidoException.class, () -> DecisaoMemoria.autorizar(null));
         }
     }
 
@@ -59,7 +60,7 @@ class GateKeeperMemoriaTest {
         @Test
         @DisplayName("Deve lançar exceção quando proposta for nula")
         void deveRejeitarPropostaNula() {
-            assertThrows(IllegalArgumentException.class, () -> gatekeeper.avaliar(null));
+            assertThrows(ContratoInvalidoException.class, () -> gatekeeper.avaliar(null));
         }
 
         @Test

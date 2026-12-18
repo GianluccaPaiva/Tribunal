@@ -1,7 +1,5 @@
 package br.tribunal.cli;
 
-import br.tribunal.service.CartorioTribunal;
-import br.tribunal.service.GateKeeperMemoria;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
@@ -55,7 +53,7 @@ class TribunalCliTest {
         var outBuffer = new ByteArrayOutputStream();
         var out = new PrintStream(outBuffer, true, StandardCharsets.UTF_8);
 
-        var cli = new TribunalCli(new CartorioTribunal(new GateKeeperMemoria()), MAPPER, in, out);
+        var cli = TribunalCli.comStreams(in, out);
         int exitCode = new CommandLine(cli).execute(args);
 
         return new ExecucaoCli(exitCode, outBuffer.toString(StandardCharsets.UTF_8).trim());
@@ -91,6 +89,22 @@ class TribunalCliTest {
             assertTrue(resultado.stdout().contains("\n"), "Saída --pretty deve conter quebras de linha");
             JsonNode node = MAPPER.readTree(resultado.stdout());
             assertEquals("APROVADO", node.get("veredito").asText());
+        }
+
+        @Test
+        @DisplayName("Deve aplicar --perfil RIGOROSO via flag do Picocli")
+        void deveAplicarPerfilRigorosoViaCli() throws Exception {
+            String jsonNota78 = JSON_APROVADO_VALIDO
+                    .replace("\"escopo\": 8.0", "\"escopo\": 7.8")
+                    .replace("\"risco\": 8.0", "\"risco\": 7.8")
+                    .replace("\"custo\": 7.5", "\"custo\": 7.8")
+                    .replace("\"maturidade\": 8.5", "\"maturidade\": 7.8");
+
+            var resultado = executar(jsonNota78, "--perfil", "RIGOROSO");
+
+            assertEquals(0, resultado.exitCode());
+            JsonNode node = MAPPER.readTree(resultado.stdout());
+            assertEquals("APROVADO_COM_CONDICOES", node.get("veredito").asText());
         }
     }
 
@@ -130,7 +144,7 @@ class TribunalCliTest {
         @Test
         @DisplayName("Deve retornar exit code 1 quando payload exceder o limite de segurança")
         void deveRejeitarPayloadAcimaDoLimite() {
-            String gigante = " ".repeat(TribunalCli.MAX_PAYLOAD_BYTES + 10);
+            String gigante = " ".repeat(JsonContratoAdapter.MAX_PAYLOAD_BYTES + 10);
 
             var resultado = executar(gigante);
 

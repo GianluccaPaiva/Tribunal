@@ -1,11 +1,12 @@
 package br.tribunal.domain.dtos;
 
 import br.tribunal.domain.Veredito;
+import br.tribunal.domain.exception.ContratoInvalidoException;
 
 public record ResultadoVeredito(Veredito veredito, boolean vetoAplicado) {
     public ResultadoVeredito {
         if (veredito == null) {
-            throw new IllegalArgumentException("Veredito não pode ser nulo");
+            throw new ContratoInvalidoException("Veredito não pode ser nulo");
         }
     }
 

@@ -1,6 +1,8 @@
 package br.tribunal.domain.dtos;
 
 import br.tribunal.domain.AcaoMemoria;
+import br.tribunal.domain.exception.ContratoInvalidoException;
+import br.tribunal.domain.exception.NotaForaDeFaixaException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -64,20 +66,20 @@ class DtosContratoTest {
         void deveRejeitarEscopoForaDaFaixa(String valorInvalido) {
             var nota = new BigDecimal(valorInvalido);
 
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(NotaForaDeFaixaException.class, () ->
                     new NotasCriterios(nota, BigDecimal.TEN, BigDecimal.TEN, BigDecimal.TEN));
         }
 
         @Test
         @DisplayName("Deve rejeitar quando qualquer uma das notas for nula")
         void deveRejeitarQualquerNotaNula() {
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(NotaForaDeFaixaException.class, () ->
                     new NotasCriterios(null, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(NotaForaDeFaixaException.class, () ->
                     new NotasCriterios(BigDecimal.ONE, null, BigDecimal.ONE, BigDecimal.ONE));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(NotaForaDeFaixaException.class, () ->
                     new NotasCriterios(BigDecimal.ONE, BigDecimal.ONE, null, BigDecimal.ONE));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(NotaForaDeFaixaException.class, () ->
                     new NotasCriterios(BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, null));
         }
     }
@@ -136,7 +138,7 @@ class DtosContratoTest {
         @Test
         @DisplayName("Deve rejeitar apenas quando ação de memória for nula")
         void deveRejeitarAcaoMemoriaNula() {
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(ContratoInvalidoException.class, () ->
                     new PropostaMemoria(null, "ref", true, "cat", "tit", "cont"));
         }
     }
@@ -158,11 +160,11 @@ class DtosContratoTest {
         @Test
         @DisplayName("Deve rejeitar quando qualquer bloco principal for nulo")
         void deveRejeitarBlocosNulos() {
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(ContratoInvalidoException.class, () ->
                     new JulgamentoInput(null, flagsValidas(), propostaValida()));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(ContratoInvalidoException.class, () ->
                     new JulgamentoInput(notasValidas(), null, propostaValida()));
-            assertThrows(IllegalArgumentException.class, () ->
+            assertThrows(ContratoInvalidoException.class, () ->
                     new JulgamentoInput(notasValidas(), flagsValidas(), null));
         }
     }

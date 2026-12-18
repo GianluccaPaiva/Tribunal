@@ -2,6 +2,7 @@ package br.tribunal.domain.dtos;
 
 import br.tribunal.domain.AcaoMemoria;
 import br.tribunal.domain.Veredito;
+import br.tribunal.domain.exception.ContratoInvalidoException;
 
 import java.math.BigDecimal;
 
@@ -9,7 +10,7 @@ public record VereditoOutput(BigDecimal scoreFinal, Veredito veredito, boolean v
                              boolean memoriaBloqueada, String motivoBloqueioMemoria){
     private static void validarCampos(String nome, Object campo) {
         if (campo == null) {
-            throw new IllegalArgumentException(nome + " não pode ser nulo");
+            throw new ContratoInvalidoException(nome + " não pode ser nulo");
         }
     }
     public VereditoOutput{

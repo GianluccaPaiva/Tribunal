@@ -1,11 +1,14 @@
 package br.tribunal.service;
 
 import br.tribunal.domain.AcaoMemoria;
+import br.tribunal.domain.PerfilTribunal;
 import br.tribunal.domain.Veredito;
 import br.tribunal.domain.dtos.FlagsEvidencias;
 import br.tribunal.domain.dtos.JulgamentoInput;
 import br.tribunal.domain.dtos.NotasCriterios;
+import br.tribunal.domain.dtos.PoliticaJulgamento;
 import br.tribunal.domain.dtos.PropostaMemoria;
+import br.tribunal.domain.exception.ContratoInvalidoException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -17,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("CartorioTribunal — Motor Determinístico")
 class CartorioTribunalTest {
 
-    private final CartorioTribunal cartorio = new CartorioTribunal(new GateKeeperMemoria());
+    private final CartorioTribunal cartorio = CartorioTribunal.padrao();
 
     private static PropostaMemoria propostaManter() {
         return new PropostaMemoria(AcaoMemoria.MANTER, null, false, null, null, null);
@@ -39,13 +42,13 @@ class CartorioTribunalTest {
         @Test
         @DisplayName("Deve rejeitar GateKeeperMemoria nulo no construtor")
         void deveRejeitarGateKeeperNulo() {
-            assertThrows(IllegalArgumentException.class, () -> new CartorioTribunal(null));
+            assertThrows(ContratoInvalidoException.class, () -> new CartorioTribunal(null));
         }
 
         @Test
         @DisplayName("Deve rejeitar JulgamentoInput nulo em julgar")
         void deveRejeitarInputNulo() {
-            assertThrows(IllegalArgumentException.class, () -> cartorio.julgar(null));
+            assertThrows(ContratoInvalidoException.class, () -> cartorio.julgar(null));
         }
     }
 
@@ -220,6 +223,46 @@ class CartorioTribunalTest {
             assertEquals(AcaoMemoria.MANTER, output.acaoMemoriaAutorizada());
             assertTrue(output.memoriaBloqueada());
             assertNotNull(output.motivoBloqueioMemoria());
+        }
+    }
+
+    @Nested
+    @DisplayName("Strategy — PerfilTribunal e PoliticaJulgamento")
+    class PerfilStrategyTests {
+
+        @Test
+        @DisplayName("Perfil RIGOROSO deve exigir corte 8.00 para APROVADO e reprovar nota 5.50")
+        void perfilRigorosoDeveAplicarReguaMaisAlta() {
+            var cartorioRigoroso = CartorioTribunal.comPerfil(PerfilTribunal.RIGOROSO);
+
+            var output78 = cartorioRigoroso.julgar(new JulgamentoInput(notasIguais("7.80"), flagsSemTravaComEvidencia(), propostaManter()));
+            var output55 = cartorioRigoroso.julgar(new JulgamentoInput(notasIguais("5.50"), flagsSemTravaComEvidencia(), propostaManter()));
+
+            assertEquals(Veredito.APROVADO_COM_CONDICOES, output78.veredito());
+            assertEquals(Veredito.REPROVADO, output55.veredito());
+        }
+
+        @Test
+        @DisplayName("Perfil MVP deve aprovar nota 7.00 com corte reduzido")
+        void perfilMvpDeveAprovarNota700() {
+            var cartorioMvp = CartorioTribunal.comPerfil(PerfilTribunal.MVP);
+
+            var output = cartorioMvp.julgar(new JulgamentoInput(notasIguais("7.00"), flagsSemTravaComEvidencia(), propostaManter()));
+
+            assertEquals(Veredito.APROVADO, output.veredito());
+        }
+
+        @Test
+        @DisplayName("PoliticaJulgamento deve rejeitar soma de pesos diferente de 1.00 ou cortes invertidos")
+        void deveRejeitarPoliticaInvalida() {
+            assertThrows(ContratoInvalidoException.class, () -> new PoliticaJulgamento(
+                    new BigDecimal("0.50"), new BigDecimal("0.30"), new BigDecimal("0.20"), new BigDecimal("0.20"),
+                    new BigDecimal("7.50"), new BigDecimal("5.00")
+            ));
+            assertThrows(ContratoInvalidoException.class, () -> new PoliticaJulgamento(
+                    new BigDecimal("0.30"), new BigDecimal("0.30"), new BigDecimal("0.20"), new BigDecimal("0.20"),
+                    new BigDecimal("5.00"), new BigDecimal("7.50")
+            ));
         }
     }
 }
