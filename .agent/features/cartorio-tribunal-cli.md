@@ -1,7 +1,7 @@
 # Feature: Cartório Determinístico CLI (`CartorioTribunal`)
 
 - **Data de Registro:** 2026-12-17
-- **Status:** `Em Andamento`
+- **Status:** `Concluído`
 - **Classificação de Risco (RBT):** `Nível 3 (Crítico — Contrato CLI / Cálculo Ponderado / Veto RAG vs. Context7 / Gatekeeper)`
 - **Comando de Validação:** `.\mvnw.cmd test -q`
 - **Modo de Desenvolvimento:** Aprendizagem Guiada (usuário implementa `src/main/java`; agente orienta, revisa e automatiza testes em `src/test/java`)
@@ -23,8 +23,8 @@ Implementar em Java 25 Puro o motor determinístico `CartorioTribunal` e sua int
 | `br.tribunal.domain` | `Veredito` (`APROVADO_COM_CONDICOES`), `AcaoMemoria` | Concluído |
 | `br.tribunal.domain.dtos` | `NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`, `ResultadoVeredito` | Concluído |
 | `br.tribunal.service` | `GateKeeperMemoria`, `CartorioTribunal` (fórmula `BigDecimal`, tabela de corte, veto RAG vs. Context7; DIP por construtor) | Concluído |
-| `src/test/java/br/tribunal/` | `DtosContratoTest` + `GateKeeperMemoriaTest` + `CartorioTribunalTest` (37 testes JUnit 5) | Concluído (37/37 verdes) |
-| `br.tribunal.cli` | `TribunalCli` (Picocli + Jackson: `--input`/`stdin`, `--pretty`, JSON UTF-8 em `stdout`, SLF4J em `stderr`, exit codes `0`/`1`) | **Fase Atual (Fase 3)** |
+| `src/test/java/br/tribunal/` | `DtosContratoTest` + `GateKeeperMemoriaTest` + `CartorioTribunalTest` + `TribunalCliTest` (43 testes JUnit 5) | Concluído (43/43 verdes) |
+| `br.tribunal.cli` | `TribunalCli` (Picocli + Jackson: `--input`/`stdin`, `--pretty`, limite 256 KB, JSON UTF-8 em `stdout`, SLF4J em `stderr`, exit codes `0`/`1`) | Concluído (`target/tribunal-cli.jar`) |
 
 ## 4. Regras Determinísticas (Fase 2)
 1. **Fórmula Ponderada (`BigDecimal`, escala 2, `RoundingMode.HALF_UP`):**
@@ -52,8 +52,8 @@ Implementar em Java 25 Puro o motor determinístico `CartorioTribunal` e sua int
 - [x] Stack instalada em `pom.xml` + Maven Wrapper (`.\mvnw.cmd`)
 - [x] Fase 1: Enums + DTOs de entrada + `DtosContratoTest` (13/13 verdes)
 - [x] Fase 2: `VereditoOutput` + `DecisaoMemoria` + `ResultadoVeredito` + `GateKeeperMemoria` + `CartorioTribunal` + suíte completa (37/37 verdes)
-- [ ] Fase 3: `TribunalCli` (Picocli + Jackson) + Uber-JAR (`target/tribunal-cli.jar`) + testes de contrato CLI
-- [ ] Revisão `@audit-fast` concluída
+- [x] Fase 3: `TribunalCli` (Picocli + Jackson) + Uber-JAR (`target/tribunal-cli.jar`) + testes de contrato CLI (43/43 verdes)
+- [x] Revisão `@audit-fast` concluída (0 vulnerabilidades confirmadas)
 
 ## 7. Procedimento de Rollback
 Reverter arquivos criados em `src/main/java/br/tribunal/` e `src/test/java/br/tribunal/` mantendo `pom.xml` e governança `.agent/` intactos.
