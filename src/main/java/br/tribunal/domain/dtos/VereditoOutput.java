@@ -17,4 +17,8 @@ public record VereditoOutput(BigDecimal scoreFinal, Veredito veredito, boolean v
         validarCampos("Veredito", veredito);
         validarCampos("acaoMemoria", acaoMemoriaAutorizada);
     }
+    public static VereditoOutput factoryVereditoOutput(BigDecimal scoreFinal, Veredito veredito, boolean vetoAplicado, DecisaoMemoria decisaoMemoria) {
+        validarCampos("Decisão Memória", decisaoMemoria);
+        return new VereditoOutput(scoreFinal, veredito, vetoAplicado, decisaoMemoria.acaoMemoriaAutorizada(), decisaoMemoria.bloqueada(), decisaoMemoria.motivoBloqueioMemoria());
+    }
 }

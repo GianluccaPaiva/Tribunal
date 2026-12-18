@@ -20,12 +20,11 @@ Implementar em Java 25 Puro o motor determinístico `CartorioTribunal` e sua int
 ## 3. Contratos e Estrutura Atual (`br.tribunal`)
 | Camada / Pacote | Arquivos | Status |
 |:---|:---|:---|
-| `br.tribunal.domain` | `Veredito` (`APROVADO_COM_RESTRICOES`), `AcaoMemoria` | Concluído |
-| `br.tribunal.domain.dtos` | `NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria` (`isAcao(AcaoMemoria)`), `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria` (*Static Factory Methods* `autorizar`/`bloquear`) | Concluído |
-| `br.tribunal.service` | `GateKeeperMemoria` (4 portões: `null`, `MANTER`, schema mínimo, `SUBSTITUIR` referência/vivenciado) | Concluído |
-| `src/test/java/br/tribunal/` | `DtosContratoTest` + `GateKeeperMemoriaTest` (24 testes JUnit 5) | Concluído (verde) |
-| `br.tribunal.service` | `CartorioTribunal` (fórmula `BigDecimal`, tabela de corte, veto RAG vs. Context7; DIP por construtor recebendo `GateKeeperMemoria`) | **Micro-etapa Atual (2.3)** |
-| `br.tribunal.cli` | Entrypoint Picocli + Jackson (`--input`/`stdin`, JSON em `stdout`, SLF4J em `stderr`) | Planejado (Fase 3) |
+| `br.tribunal.domain` | `Veredito` (`APROVADO_COM_CONDICOES`), `AcaoMemoria` | Concluído |
+| `br.tribunal.domain.dtos` | `NotasCriterios`, `FlagsEvidencias`, `PropostaMemoria`, `JulgamentoInput`, `VereditoOutput`, `DecisaoMemoria`, `ResultadoVeredito` | Concluído |
+| `br.tribunal.service` | `GateKeeperMemoria`, `CartorioTribunal` (fórmula `BigDecimal`, tabela de corte, veto RAG vs. Context7; DIP por construtor) | Concluído |
+| `src/test/java/br/tribunal/` | `DtosContratoTest` + `GateKeeperMemoriaTest` + `CartorioTribunalTest` (37 testes JUnit 5) | Concluído (37/37 verdes) |
+| `br.tribunal.cli` | `TribunalCli` (Picocli + Jackson: `--input`/`stdin`, `--pretty`, JSON UTF-8 em `stdout`, SLF4J em `stderr`, exit codes `0`/`1`) | **Fase Atual (Fase 3)** |
 
 ## 4. Regras Determinísticas (Fase 2)
 1. **Fórmula Ponderada (`BigDecimal`, escala 2, `RoundingMode.HALF_UP`):**
@@ -52,9 +51,8 @@ Implementar em Java 25 Puro o motor determinístico `CartorioTribunal` e sua int
 ## 6. Validação
 - [x] Stack instalada em `pom.xml` + Maven Wrapper (`.\mvnw.cmd`)
 - [x] Fase 1: Enums + DTOs de entrada + `DtosContratoTest` (13/13 verdes)
-- [x] Fase 2 (2.1 e 2.2): `VereditoOutput` + `DecisaoMemoria` (factories) + `GateKeeperMemoria` + `GateKeeperMemoriaTest` (24/24 verdes no total)
-- [ ] Fase 2 (2.3): `CartorioTribunal` + `CartorioTribunalTest` (fronteiras `4.99`/`5.00`/`7.49`/`7.50`, veto RAG vs. Context7, `ADIAR_POC`)
-- [ ] Fase 3: CLI Picocli + Jackson + Uber-JAR (`target/tribunal-cli.jar`) + testes de contrato CLI
+- [x] Fase 2: `VereditoOutput` + `DecisaoMemoria` + `ResultadoVeredito` + `GateKeeperMemoria` + `CartorioTribunal` + suíte completa (37/37 verdes)
+- [ ] Fase 3: `TribunalCli` (Picocli + Jackson) + Uber-JAR (`target/tribunal-cli.jar`) + testes de contrato CLI
 - [ ] Revisão `@audit-fast` concluída
 
 ## 7. Procedimento de Rollback

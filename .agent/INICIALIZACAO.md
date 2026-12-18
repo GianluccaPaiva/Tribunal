@@ -34,7 +34,7 @@
 | Feature | Status | Risco (RBT) | Spec |
 |:---|:---|:---|:---|
 | Inicialização da Governança `.agent/` + Stack (`ADR-001`) | `Concluído` | Nível 2 | [`ADR-001`](decisions/ADR-001-arquitetura-tribunal-tecnico.md) |
-| CLI Determinístico `CartorioTribunal` (Fase 1 + GateKeeper 24/24 verdes; próximo: `CartorioTribunal`) | `Em Andamento` | Nível 3 | [`cartorio-tribunal-cli.md`](features/cartorio-tribunal-cli.md) |
+| CLI Determinístico `CartorioTribunal` (Fases 1 e 2 concluídas — 37/37 verdes; próximo: Fase 3 `TribunalCli`) | `Em Andamento` | Nível 3 | [`cartorio-tribunal-cli.md`](features/cartorio-tribunal-cli.md) |
 | Skill do Tribunal Técnico para Antigravity (Modo 1 req e Modo 2 req) | `Planejado` | Nível 3 | *A criar após contrato CLI estabilizado* |
 
 ---
