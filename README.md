@@ -35,6 +35,19 @@ flowchart LR
 
 ---
 
+## 🚦 Modos de Operação do Tribunal
+
+A Skill classifica automaticamente a demanda entre **Bypass**, **Modo 1 req** e **Modo 2 req** (exibindo no topo da resposta o cabeçalho de transparência com modo, perfil, motivo e método executado). O **Modo 3** é estritamente *opt-in* sob pedido explícito.
+
+| Modo | Quando Acionar | Custo | Perfil CLI | Como Funciona |
+|:---|:---|:---|:---|:---|
+| **Bypass** | Bugfixes triviais, UI/CSS, dúvidas sintáticas | 0 req | — | Não aciona o Tribunal |
+| **Modo 1 req (Padrão)** | Features médias, libs menores, decisões reversíveis | **1 req** | `PADRAO` *(ou `MVP`)* | Busca Única (RAG + Context7) → Acusador Red Team (`3–5` ataques + *Kill-Shot*) → Defensor (`3–5` bullets) → Juiz inline → `tribunal-cli.jar`. *(Escala automaticamente para Modo 2 se o RAG revelar trava física ativa ou Anti-Decisão.)* |
+| **Modo 2 req (Juiz Isolado)** | Início de projeto, schema de banco, refatoração grande, infra/segurança/auth | **2 req** | `RIGOROSO` | Busca Única → Acusação (`3–10`) → Defesa (`3–10`) → Réplica Cirúrgica opcional (`1–3`) → grava `dossie_atual.md` limpo → **1 subagente Juiz Isolado (`flash`)** → `tribunal-cli.jar` |
+| **Modo 3 (3 Subagentes Isolados — *Opt-in*)** | Apenas sob **pedido explícito do usuário** para decisões irreversíveis de altíssimo risco | **~4 req** | `RIGOROSO` | Passa pelo `orchestration-judge` → Busca Única → **Defensor** e **Acusador** em 2 subagentes `research` paralelos → **Juiz** em subagente `self` isolado → `tribunal-cli.jar` |
+
+---
+
 ## 🛠️ Stack Tecnológica
 - **Java 25 LTS** + **Maven Wrapper (`mvnw` / `mvnw.cmd`)**
 - **Jackson (`jackson-databind 2.23.1`)** — JSON com suporte nativo a `record` e `BigDecimal`
@@ -65,13 +78,33 @@ flowchart LR
 java -jar target/tribunal-cli.jar --help
 ```
 
+### Comandos (Linux / macOS — Bash/Zsh)
+```bash
+# Dar permissão de execução ao Maven Wrapper (primeira vez)
+chmod +x ./mvnw
+
+# Compilar e rodar toda a suíte JUnit 5 (47 testes)
+./mvnw test -q
+
+# Gerar o Uber-JAR executável (target/tribunal-cli.jar)
+./mvnw package -DskipTests -q
+
+# Ver opções do CLI
+java -jar target/tribunal-cli.jar --help
+```
+
 ### Exemplo de Execução do Cartório CLI
 ```powershell
-# Via arquivo JSON (recomendado no Windows para preservar UTF-8)
+# Windows (PowerShell) — via arquivo JSON (recomendado para preservar UTF-8)
 java -jar target/tribunal-cli.jar --input entrada.json --perfil PADRAO --pretty
 
-# Via stdin com perfil RIGOROSO
+# Windows (PowerShell) — via stdin com perfil RIGOROSO
 Get-Content entrada.json -Raw | java -jar target/tribunal-cli.jar --perfil RIGOROSO --pretty
+```
+```bash
+# Linux / macOS — via arquivo JSON ou stdin
+java -jar target/tribunal-cli.jar --input entrada.json --perfil PADRAO --pretty
+cat entrada.json | java -jar target/tribunal-cli.jar --perfil RIGOROSO --pretty
 ```
 
 #### Perfis Determinísticos (`--perfil`)
@@ -88,4 +121,22 @@ Get-Content entrada.json -Raw | java -jar target/tribunal-cli.jar --perfil RIGOR
 ---
 
 ## 🌐 Instalação Global da Skill no Antigravity
-Consulte o passo a passo completo (Windows, Linux/macOS, variável `TRIBUNAL_JAR` e verificação) em **[`docs/instalacao-global-skill.md`](docs/instalacao-global-skill.md)**.
+
+### Windows (PowerShell)
+```powershell
+$DEST = "$env:USERPROFILE\.gemini\config\skills\tribunal-tecnico"
+New-Item -ItemType Directory -Force -Path $DEST | Out-Null
+Copy-Item -Path ".\skills\tribunal-tecnico\*" -Destination $DEST -Recurse -Force
+```
+
+### Linux / macOS (Bash/Zsh)
+```bash
+DEST="$HOME/.gemini/config/skills/tribunal-tecnico"
+mkdir -p "$DEST"
+cp -R ./skills/tribunal-tecnico/* "$DEST/"
+
+# Aponte a variável TRIBUNAL_JAR para o caminho do Uber-JAR (adicione ao ~/.bashrc ou ~/.zshrc)
+export TRIBUNAL_JAR="$(pwd)/target/tribunal-cli.jar"
+```
+
+Para o passo a passo completo de validação e atualização entre máquinas, consulte **[`docs/instalacao-global-skill.md`](docs/instalacao-global-skill.md)**.
